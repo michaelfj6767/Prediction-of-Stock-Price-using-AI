@@ -82,7 +82,7 @@ with tab2:
     st.line_chart(eq)
     st.info("Lengkapi TODO 4 (Pertemuan 5) untuk menampilkan backtest.")
 
-# Tips ig
+#Warning
 with tab3:
     st.markdown(
         """

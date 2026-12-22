@@ -8,8 +8,6 @@ An end-to-end machine learning web application built with **Python**, **scikit-l
 
 ## 🎯 Project Overview
 
-Financial time-series forecasting is notoriously noisy, and many beginner ML projects fall into the trap of **data leakage**—producing unrealistic 99% accuracy scores that fail in real life. 
-
 This project focuses on **sound machine learning methodology**:
 - **Strict Chronological Splitting:** Trained on the first 80% of historical data and evaluated out-of-sample on the remaining 20% (no random shuffling).
 - **Scale-Invariant Technical Features:** Uses percentage returns, relative moving averages, rolling volatility, and RSI rather than raw stock prices so the model generalizes across different tickers (e.g., `BBCA.JK`, `TLKM.JK`, `AAPL`).

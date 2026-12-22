@@ -4,6 +4,8 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+from sklearn.ensemble import RandomForestClassifier
+
 
 from utils import buat_fitur, buat_target, FITUR
 
@@ -29,9 +31,20 @@ def ambil_data(ticker: str):
 st.title("📈 Prediksi Arah Harga Saham")
 
 
-if not MODEL_PATH.exists():
-    st.error("Model belum ada. Jalankan dulu: python train_model.py"); st.stop()
-model = joblib.load(MODEL_PATH)
+@st.cache_resource(show_spinner="Menyiapkan model...")
+def get_model():
+    df_train = pd.read_csv(DATA_PATH, parse_dates=["Date"]).sort_values("Date").reset_index(drop=True)
+    df_train = buat_target(buat_fitur(df_train)).dropna().reset_index(drop=True)
+    n = int(len(df_train) * 0.8)
+    X_tr = df_train[FITUR].iloc[:n]
+    y_tr = df_train["target"].astype(int).iloc[:n]
+    return RandomForestClassifier(n_estimators=200, random_state=0).fit(X_tr, y_tr)
+
+if not DATA_PATH.exists():
+    st.error("File saham_contoh.csv tidak ditemukan.")
+    st.stop()
+
+model = get_model()
 
 
 ticker = st.text_input("Kode saham (contoh: BBCA.JK, TLKM.JK, AAPL)", value="BBCA.JK")
